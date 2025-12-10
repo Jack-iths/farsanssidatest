@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lars Andersson | Skådespelare</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS: DESIGN & UTSEENDE --- */
+        
+        /* Grundinställningar */
+        :root {
+            --bg-color: #0a0a0a;      /* Mörk bakgrund */
+            --text-color: #f0f0f0;    /* Ljus text */
+            --accent-color: #c5a059;  /* Guld/Beige accentfärg */
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Lato', sans-serif;
+            overflow-x: hidden; /* Förhindrar scroll i sidled */
+            scroll-behavior: smooth; /* Mjuk scroll när man klickar på länkar */
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        a:hover { color: var(--accent-color); }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+            box-sizing: border-box;
+        }
+
+        .logo { font-size: 1.5rem; letter-spacing: 2px; font-weight: bold; }
+        .nav-links { list-style: none; display: flex; gap: 30px; margin: 0; padding: 0; }
+        .nav-links li a { text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px; }
+
+        /* Hero Section (Startsidan med Parallax) */
+        .hero-wrapper {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-title {
+            position: absolute;
+            z-index: 20;
+            font-size: 5vw;
+            text-transform: uppercase;
+            letter-spacing: 10px;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            pointer-events: none; /* Gör att man kan klicka "igenom" texten */
+        }
+
+        /* Introtexten som dyker upp bakom bilderna */
+        .hidden-intro {
+            position: absolute;
+            z-index: 1;
+            text-align: center;
+            max-width: 600px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            padding: 20px;
+        }
+
+        .hidden-intro h2 { color: var(--accent-color); font-size: 2rem; margin-bottom: 10px; }
+        .hidden-intro p { font-size: 1.2rem; line-height: 1.6; }
+
+        /* Bildpanelerna (Vänster och Höger) */
+        .panel {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            width: 100vw; /* Full bredd för diagonal klippning */
+            background-size: cover;
+            background-position: center;
+            z-index: 10;
+            transition: transform 0.1s linear; /* Gör rörelsen mjuk */
+        }
+
+        /* --- BILDERNA: HÄR ÄNDRAR DU BAKGRUNDSBILDERNA --- */
+        .panel-left {
+            left: 0;
+            /* Ändra länken nedan till din bild på UNG Lars */
+            background-image: url("farsans sida/lars4.jpg"); 
+            /* Fokuserar på övre delen av bilden */
+            background-position: center top;
+            /* Startar med 80% synlighet, diagonal klippning */
+            clip-path: polygon(0 0, 85% 0, 75% 100%, 0 100%);
+        }
+
+        .panel-right {
+            right: 0;
+            /* Ändra länken nedan till din bild på NUTIDA Lars */
+            background-image: url("farsans sida/lars2.jpg"); 
+            /* Fokuserar på övre delen av bilden */
+            background-position: center top;
+            /* Startar med 20% synlighet, diagonal klippning */
+            clip-path: polygon(85% 0, 100% 0, 100% 100%, 75% 100%);
+        }
+
+        /* Innehållssektioner */
+        .content-wrapper {
+            position: relative;
+            background-color: var(--bg-color);
+            z-index: 30; /* Ligger över hero-bilderna vid scroll */
+            box-shadow: 0 -10px 50px rgba(0,0,0,0.8);
+        }
+
+        .section {
+            padding: 80px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 20px;
+        }
+
+        /* CV Lista */
+        .cv-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .cv-category h3 { color: var(--accent-color); margin-bottom: 20px; font-size: 1.5rem; }
+        
+        .role-item {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #333;
+            padding: 10px 0;
+            font-size: 1.1rem;
+        }
+        .role-item span.year { color: #666; font-size: 0.9rem; margin-left: 15px; white-space: nowrap; }
+        .role-item span em { color: #888; font-style: italic; font-size: 0.95rem; }
+
+        /* Bildgalleri */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        .gallery-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: 0.4s;
+            cursor: pointer;
+        }
+        .gallery-img:hover { filter: grayscale(0%); }
+
+        /* Footer */
+        footer {
+            background-color: #000;
+            padding: 50px 20px;
+            text-align: center;
+            border-top: 1px solid #222;
+        }
+        .btn {
+            display: inline-block;
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+            padding: 10px 30px;
+            margin-top: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+        }
+        .btn:hover { background-color: var(--accent-color); color: #000; }
+
+        /* Mobilanpassning */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 3rem; }
+            .cv-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; } /* Enkelhet: Döljer menyn på mobil */
+            .panel { width: 50vw; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">LARS ANDERSSON</div>
+        <ul class="nav-links">
+            <li><a href="#bio">Om Mig</a></li>
+            <li><a href="#showreel">Showreel</a></li>
+            <li><a href="#cv">CV</a></li>
+            <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero-wrapper">
+        <h1 class="hero-title" id="mainTitle">LARS ANDERSSON</h1>
+        
+        <div class="hidden-intro" id="introText">
+            <h2>Skådespelare</h2>
+            <p>"Att gestalta människan i alla dess former, från teaterscenen till den svenska thrillern."</p>
+        </div>
+
+        <div class="panel panel-left" id="panelLeft"></div>
+        <div class="panel panel-right" id="panelRight"></div>
+    </header>
+
+    <main class="content-wrapper">
+        
+        <section id="bio" class="section">
+            <h2 class="section-title">Om Lars</h2>
+            <div class="cms-editable" id="bio-text">
+                <p style="font-size: 1.2rem; line-height: 1.8; color: #ccc;">
+                    Lars Andersson är en etablerad svensk skådespelare med en bred repertoar inom både film, TV och teater. 
+                    Många känner igen honom som <strong>Tomas Elooma</strong> i actionsuccén <em>Johan Falk: Alla råns moder</em>.
+                    <br><br>
+                    På senare år har han synts i stora produktioner som TV4-serien <em>Bäckström</em> och SVT:s <em>Springfloden</em>. 
+                    Med en förmåga att gestalta karaktärer med både tyngd och mänsklighet har Lars blivit ett pålitligt namn i den svenska filmbranschen.
+                </p>
+            </div>
+        </section>
+
+<section id="showreel" class="section">
+    <h2 class="section-title">Showreel</h2>
+    
+    <div style="width: 100%; max-width: 900px; margin: 0 auto;">
+        <video width="100%" controls style="border-radius: 4px; box-shadow: 0 5px 15px rgba(0,0,0,0.5);">
+            <source src="pappas-reel.mp4" type="video/mp4">
+            Din webbläsare stödjer inte videouppspelning.
+        </video>
+    </div>
+
+</section>
+
+        <section id="cv" class="section">
+            <h2 class="section-title">Utvalda Roller</h2>
+            <div class="cv-grid">
+                
+                <div class="cv-category cms-editable" id="film-tv-list">
+                    <h3>Film & TV</h3>
+                    <div class="role-item">
+                        <span>Bäckström (TV4) – <em>Roland Stålhammar</em></span>
+                        <span class="year">2020</span>
+                    </div>
+                    <div class="role-item">
+                        <span>Springfloden (SVT) – <em>Erik</em></span>
+                        <span class="year">2016</span>
+                    </div>
+                    <div class="role-item">
+                        <span>Det mest förbjudna (SVT)</span>
+                        <span class="year">2016</span>
+                    </div>
+                    <div class="role-item">
+                        <span>Hallonbåtsflyktingen (Film) – <em>Stefan</em></span>
+                        <span class="year">2014</span>
+                    </div>
+                    <div class="role-item">
+                        <span>Johan Falk: Alla råns moder – <em>Tomas Elooma</em></span>
+                        <span class="year">2012</span>
+                    </div>
+                    <div class="role-item">
+                        <span>Isprinsessan (Fjällbackamorden) – <em>Bengt</em></span>
+                        <span class="year">2007</span>
+                    </div>
+                    <div class="role-item">
+                        <span>Andra Avenyn – <em>Morgan</em></span>
+                        <span class="year">2007</span>
+                    </div>
+                </div>
+
+                <div class="cv-category cms-editable" id="theater-list">
+                    <h3>Teater</h3>
+                    <div class="role-item">
+                        <span>Dödsdansen (Strindberg)</span>
+                        <span class="year">Teater...</span>
+                    </div>
+                    <div class="role-item">
+                        <span>I väntan på Godot</span>
+                        <span class="year">Teater...</span>
+                    </div>
+                    <div class="role-item">
+                        <span>Hamlet</span>
+                        <span class="year">Teater...</span>
+                    </div>
+                </div>
+            </div>
+            
+            <br>
+            <div style="text-align:center;">
+                <a href="#" class="btn">Ladda ner CV (PDF)</a>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Galleri</h2>
+            <div class="gallery-grid cms-editable" id="gallery">
+                <img src="farsans sida/portrait.png" class="gallery-img" alt="Lars Andersson">
+                <img src="farsans sida/eloma.png" class="gallery-img" alt="Lars Andersson">
+            </div>
+        </section>
+
+    </main>
+
+    <footer id="kontakt">
+        <h3>Lars Andersson</h3>
+        <p style="color: #666; margin-top: 10px;">Skådespelare</p>
+        <br>
+        <p>Email: <a href="mailto:kontakt@larsanderssonactor.se" style="color:var(--accent-color);">kontakt@larsanderssonactor.se</a></p>
+        
+        <div style="margin-top: 30px;">
+            <a href="https://www.imdb.com/name/nm8054734/" target="_blank" class="btn" style="border:none; border-bottom:1px solid #444;">IMDb Profil</a>
+        </div>
+        <br><br>
+        <p style="font-size: 0.7rem; color: #444;">&copy; 2025 Lars Andersson</p>
+    </footer>
+
+    <script>
+        // Hämtar elementen vi ska animera
+        const panelLeft = document.getElementById('panelLeft');
+        const panelRight = document.getElementById('panelRight');
+        const mainTitle = document.getElementById('mainTitle');
+        const introText = document.getElementById('introText');
+
+        // Lyssnar på när användaren scrollar
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY; // Hur långt har vi scrollat?
+            const maxScroll = 600;          // Max scroll för full animation
+
+            // Vi kör bara animationen om vi är i toppen av sidan
+            if (scrollY < 800) {
+                // Beräkna progress (0 till 1)
+                const progress = Math.min(scrollY / maxScroll, 1);
+                
+                // Beräkna nya clip-path värden baserat på scroll
+                // Vänster panel: Startar på 85% och går ner till 20%
+                const leftTop = 85 - (progress * 65);    // 85% -> 20%
+                const leftBottom = 75 - (progress * 35); // 75% -> 40%
+                
+                // Höger panel: Startar på 85% och går upp till 20%
+                const rightTop = 85 - (progress * 65);   // 85% -> 20%
+                const rightBottom = 75 - (progress * 35); // 75% -> 40%
+                
+                // Uppdatera clip-path för diagonal separation
+                panelLeft.style.clipPath = `polygon(0 0, ${leftTop}% 0, ${leftBottom}% 100%, 0 100%)`;
+                panelRight.style.clipPath = `polygon(${rightTop}% 0, 100% 0, 100% 100%, ${rightBottom}% 100%)`;
+                
+                // Tona ut den stora titeln
+                mainTitle.style.opacity = 1 - (scrollY / 400);
+
+                // Tona in introtexten när gapet är stort nog
+                if (scrollY > 100) {
+                    // Räknar ut opacitet (0 till 1)
+                    let newOpacity = (scrollY - 100) / 300;
+                    if (newOpacity > 1) newOpacity = 1;
+                    introText.style.opacity = newOpacity;
+                } else {
+                    introText.style.opacity = 0;
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
