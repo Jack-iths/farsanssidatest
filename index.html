@@ -101,24 +101,18 @@
             transition: transform 0.1s linear; /* Gör rörelsen mjuk */
         }
 
-        /* --- BILDERNA: HÄR ÄNDRAR DU BAKGRUNDSBILDERNA --- */
+        /* --- BILDERNA --- */
         .panel-left {
             left: 0;
-            /* Ändra länken nedan till din bild på UNG Lars */
             background-image: url("farsans sida/lars4.jpg"); 
-            /* Fokuserar på övre delen av bilden */
             background-position: center top;
-            /* Startar med 80% synlighet, diagonal klippning */
             clip-path: polygon(0 0, 85% 0, 75% 100%, 0 100%);
         }
 
         .panel-right {
             right: 0;
-            /* Ändra länken nedan till din bild på NUTIDA Lars */
             background-image: url("farsans sida/lars2.jpg"); 
-            /* Fokuserar på övre delen av bilden */
             background-position: center top;
-            /* Startar med 20% synlighet, diagonal klippning */
             clip-path: polygon(85% 0, 100% 0, 100% 100%, 75% 100%);
         }
 
@@ -197,12 +191,45 @@
         }
         .btn:hover { background-color: var(--accent-color); color: #000; }
 
-        /* Mobilanpassning */
+        /* --- MOBILANPASSNING (Här är ändringen) --- */
         @media (max-width: 768px) {
-            .hero-title { font-size: 3rem; }
+            
+            /* Dölj de två delade panelerna */
+            .panel-left, .panel-right {
+                display: none !important;
+            }
+
+            /* Sätt in "lars2.jpg" som en enda stor bakgrundsbild istället */
+            .hero-wrapper {
+                background-image: url("farsans sida/lars2.jpg");
+                background-size: cover;
+                background-position: center;
+            }
+
+            /* Justera rubriken så den syns bra på mobilen */
+            .hero-title { 
+                font-size: 12vw; 
+                width: 100%;
+                text-align: center;
+                top: 20%; 
+            }
+
+            /* Gör intro-texten synlig direkt (utan scroll) och läsbar */
+            .hidden-intro {
+                opacity: 1 !important; 
+                position: absolute;
+                bottom: 15%; 
+                padding: 20px;
+                background: rgba(0,0,0,0.7); /* Mörk platta bakom texten */
+                border-radius: 8px;
+                width: 85%;
+            }
+            
+            /* Dölj menyn på mobil */
+            .nav-links { display: none; } 
+            
+            /* En kolumn för CV */
             .cv-grid { grid-template-columns: 1fr; }
-            .nav-links { display: none; } /* Enkelhet: Döljer menyn på mobil */
-            .panel { width: 50vw; }
         }
     </style>
 </head>
@@ -245,22 +272,22 @@
             </div>
         </section>
 
-<section id="showreel" class="section">
-    <h2 class="section-title">Showreel</h2>
-    
-    <div style="width: 100%; max-width: 900px; margin: 0 auto; aspect-ratio: 16/9;">
-        <iframe 
-            width="100%" 
-            height="100%" 
-            src="https://www.youtube.com/embed/wsLRpJcdgvc" 
-            title="Lars Andersson Showreel" 
-            frameborder="0" 
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-            allowfullscreen>
-        </iframe>
-    </div>
+        <section id="showreel" class="section">
+            <h2 class="section-title">Showreel</h2>
+            
+            <div style="width: 100%; max-width: 900px; margin: 0 auto; aspect-ratio: 16/9;">
+                <iframe 
+                    width="100%" 
+                    height="100%" 
+                    src="https://www.youtube.com/embed/wsLRpJcdgvc" 
+                    title="Lars Andersson Showreel" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
 
-</section>
+        </section>
 
         <section id="cv" class="section">
             <h2 class="section-title">Utvalda Roller</h2>
